@@ -19,6 +19,7 @@ public class GameForThreeActivity extends AppCompatActivity {
     private ActivityGameForThreeBinding binding;
 
     Button[] board = new Button[28];
+    int currentNumber = 1 ;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,6 +78,18 @@ public class GameForThreeActivity extends AppCompatActivity {
 
                 // Save the button in its position
                 board[position] = btn;
+
+                btn.setOnClickListener(v -> {
+
+                    if (btn.getText().toString().equals("")) {
+
+                        btn.setText(String.valueOf(currentNumber));
+
+                        currentNumber++;
+
+                    }
+
+                });
                 /// הוספנו את הכפתור לתוך הלוך בצד של ה- XML
                 rowLayout.addView(btn);
 

@@ -1,5 +1,6 @@
 package com.example.blackhole;
 
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -13,6 +14,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import android.content.res.ColorStateList;
+
+
 import com.example.blackhole.databinding.ActivityGameForTwoPageBinding;
 
 public class GameForTwoPageActivity extends AppCompatActivity {
@@ -23,6 +27,34 @@ public class GameForTwoPageActivity extends AppCompatActivity {
     // להגדיר את האריי של הכפתורים שמשתמשים בו בתוך הפונקציה
     Button[] board = new Button[21];
 
+    // הם פה לאחר כך - אנחנו ניתן לכל כפתור "קורצינציה " כדי למצו את השכנים שלו
+    int[] boardRow = new int[21];
+    int[] boardCol = new int[21];
+
+    int currentNumber = 1;
+    int currentPlayer = 1;
+
+
+    int blackHoleRow = -1;
+    int blackHoleCol = -1;
+
+    int[] neighborRows = {
+            blackHoleRow,
+            blackHoleRow - 1,
+            blackHoleRow - 1,
+            blackHoleRow,
+            blackHoleRow + 1,
+            blackHoleRow + 1
+    };
+
+    int[] neighborCols = {
+            blackHoleCol - 1,
+            blackHoleCol - 1,
+            blackHoleCol,
+            blackHoleCol + 1,
+            blackHoleCol,
+            blackHoleCol + 1
+    };
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,13 +71,14 @@ public class GameForTwoPageActivity extends AppCompatActivity {
 
 
 
+        binding.txtTurn.setText("Player " + currentPlayer +
+                " - Place number " + currentNumber);
 
 
 
-
-/// המשתנה מצד ה- XML שאנחנו קושרים לצד שלנו
+        /// המשתנה מצד ה- XML שאנחנו קושרים לצד שלנו
         LinearLayout gameBoard = binding.gameBoard;
-/// המספורים לאריי אחר כך
+        /// המספורים לאריי אחר כך
         int position = 0;
 
         for (int row = 1; row <= 6; row++) {
@@ -82,6 +115,48 @@ public class GameForTwoPageActivity extends AppCompatActivity {
 
                 // Save the button in its position
                 board[position] = btn;
+
+                boardRow[position] = row - 1;
+                boardCol[position] = col;
+
+                btn.setOnClickListener(v -> {
+
+
+                            if (btn.getText().toString().equals("") && currentNumber <= 10) {
+
+                                btn.setText(String.valueOf(currentNumber));
+
+                                if (currentPlayer == 1) {
+                                    btn.setBackgroundTintList(ColorStateList.valueOf(  binding.getRoot().getContext().getColor(R.color.player1)));
+                                } else if (currentPlayer == 2) {
+                                    btn.setBackgroundTintList(ColorStateList.valueOf( binding.getRoot().getContext().getColor(R.color.player2)));
+                                }
+
+                                if (currentPlayer == 1) {
+                                    currentPlayer = 2;
+                                } else {
+                                    currentPlayer = 1;
+                                    currentNumber++;
+                                }
+
+                                if (currentNumber > 10) {
+                                    binding.txtTurn.setText("Game Over!");
+
+                                    findBlackHole();
+
+                                    calculateScores();
+                                } else {
+                                    binding.txtTurn.setText("Player " + currentPlayer +
+                                            " - Place number " + currentNumber);
+                                }
+                            }
+                        });
+
+
+
+              ;
+
+
                 /// הוספנו את הכפתור לתוך הלוך בצד של ה- XML
                 rowLayout.addView(btn);
 
@@ -89,6 +164,82 @@ public class GameForTwoPageActivity extends AppCompatActivity {
             }
 /// סןף הסבב תוסיף את שורה לצד ה-XML
             gameBoard.addView(rowLayout);
+        }
+
+    }// end of onCreat
+
+
+    private void findBlackHole() {
+
+        for (int i = 0; i < board.length; i++) {
+
+            if (board[i].getText().toString().equals("")) {
+                blackHoleRow = boardRow[i];
+                blackHoleCol = boardCol[i];
+
+                board[i].setBackgroundTintList(
+                        ColorStateList.valueOf(Color.BLACK));
+
+                binding.txtTurn.setText("Black Hole found!");
+
+            }
+
+        }
+    }
+
+
+    private void calculateScores() {
+
+        int player1Score = 0;
+        int player2Score = 0;
+
+
+        int player1Color = binding.getRoot().getContext()
+                .getColor(R.color.player1);
+
+        int player2Color = binding.getRoot().getContext()
+                .getColor(R.color.player2);
+
+        for (int j = 0; j < 6; j++) {
+
+            int row = neighborRows[j];
+            int col = neighborCols[j];
+
+            if (row >= 0 && row < 6 &&
+                    col >= 0 && col <= row) {
+
+                for (int i = 0; i < board.length; i++) {
+
+                    if (boardRow[i] == row && boardCol[i] == col) {
+
+                        int number = Integer.parseInt(
+                                board[i].getText().toString()
+                        );
+
+                        if (board[i].getBackgroundTintList() != null) {
+
+                            int buttonColor = board[i].getBackgroundTintList()
+                                    .getDefaultColor();
+
+                            if (buttonColor == player1Color) {
+                                player1Score += number;
+                            } else if (buttonColor == player2Color) {
+                                player2Score += number;
+                            }
+                        }
+
+                    }
+                }
+
+            }
+        }
+
+        if (player1Score < player2Score) {
+            binding.txtTurn.setText("Player 1 wins!");
+        } else if (player2Score < player1Score) {
+            binding.txtTurn.setText("Player 2 wins!");
+        } else {
+            binding.txtTurn.setText("It's a tie!");
         }
 
     }

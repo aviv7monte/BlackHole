@@ -21,7 +21,7 @@ import com.example.blackhole.databinding.ActivityGameForTwoPageBinding;
 public class BotGameActivity extends AppCompatActivity {
 
     Button[] board = new Button[21];
-
+    int currentNumber = 1 ;
     @NonNull
     ActivityBotGameBinding binding;
 
@@ -79,6 +79,18 @@ public class BotGameActivity extends AppCompatActivity {
 
             // Save the button in its position
             board[position] = btn;
+
+            btn.setOnClickListener(v -> {
+
+                if (btn.getText().toString().equals("")) {
+
+                    btn.setText(String.valueOf(currentNumber));
+
+                    currentNumber++;
+
+                }
+
+            });
             /// הוספנו את הכפתור לתוך הלוך בצד של ה- XML
             rowLayout.addView(btn);
 
