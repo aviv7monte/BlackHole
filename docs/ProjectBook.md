@@ -118,3 +118,178 @@ and then we just put it in the arry after giving it a position :
 ```
 
 //gehadHSHFE
+
+## valume 3 
+
+so i did some new stuff to better the visual and place the numbers on click 
+
+```cs
+
+
+                // saves position in another wat for the helper function that calculates the end result 
+                boardRow[position] = row - 1;
+                boardCol[position] = col;
+                    
+                // if the button is clicked 
+                btn.setOnClickListener(v -> {
+
+                    // checks that the game aint finished 
+                            if (btn.getText().toString().equals("") && currentNumber <= 10) {
+                                // puts in the value of the current play 
+                                btn.setText(String.valueOf(currentNumber));
+
+                                
+                                // colors the button acurrding to the player 
+                                if (currentPlayer == 1) {
+                                    btn.setBackgroundTintList(ColorStateList.valueOf(  binding.getRoot().getContext().getColor(R.color.player1)));
+                                } else if (currentPlayer == 2) {
+                                    btn.setBackgroundTintList(ColorStateList.valueOf( binding.getRoot().getContext().getColor(R.color.player2)));
+                                }
+
+                                // changes players to the next one in turn 
+                                if (currentPlayer == 1) {
+                                    currentPlayer = 2;
+                                } else {
+                                    currentPlayer = 1;
+                                    currentNumber++;
+                                }
+         
+                                // finishing the game - in the end the massege wont appare beacuse the winner massege overrides it 
+                                if (currentNumber > 10) {
+                                    binding.txtTurn.setText("Game Over!");
+
+                                    // helper function to locate and colore the remainng hole black 
+                                    findBlackHole();
+
+                                    // helper funcrion that gives the winner massege 
+                                    calculateScores();
+                                }
+                                // if the game aint finished tells wich player turn it is 
+                                else {
+                                    binding.txtTurn.setText("Player " + currentPlayer +
+                                            " - Place number " + currentNumber);
+                                }
+                            }
+                        });
+
+
+
+```
+
+its long so lets get into it ... 
+```cs
+// saves position in another wat for the helper function that calculates the end result 
+                boardRow[position] = row - 1;
+                boardCol[position] = col;
+                    
+                // if the button is clicked 
+                btn.setOnClickListener(v -> {
+```
+
+first we save the current position in new veriables that are relevent to the helper functions .
+later  when we try and clculate the winner it eill become relevent  .
+
+after that we beging the on click actions : 
+
+first we`ll check that the button is empty and that we didnt finish the game by reaching a number greater then 10 . 
+
+```cs
+
+  // checks that the game aint finished 
+                            if (btn.getText().toString().equals("") && currentNumber <= 10) {
+                                // puts in the value of the current play 
+                                btn.setText(String.valueOf(currentNumber));
+  ```
+
+
+after that we get into the customazation : 
+```cs
+
+ // colors the button acurrding to the player 
+                                if (currentPlayer == 1) {
+                                    btn.setBackgroundTintList(ColorStateList.valueOf(  binding.getRoot().getContext().getColor(R.color.player1)));
+                                } else if (currentPlayer == 2) {
+                                    btn.setBackgroundTintList(ColorStateList.valueOf( binding.getRoot().getContext().getColor(R.color.player2)));
+                                }
+```
+those lines color the buttons acurdingly .
+
+
+after that we change the player to the other ones turn : 
+```cs
+
+// changes players to the next one in turn 
+                                if (currentPlayer == 1) {
+                                    currentPlayer = 2;
+                                } else {
+                                    currentPlayer = 1;
+                                    currentNumber++;
+                                }
+         
+```
+
+
+then there are the functions we do ones the game is over : 
+
+```cs
+
+                                // finishing the game - in the end the massege wont appare beacuse the winner massege overrides it 
+                                if (currentNumber > 10) {
+                                    binding.txtTurn.setText("Game Over!");
+
+                                    // helper function to locate and colore the remainng hole black 
+                                    findBlackHole();
+
+                                    // helper funcrion that gives the winner massege 
+                                    calculateScores();
+                                }
+
+```
+the helper functions are coming later . 
+
+
+then - if the game aint finished , we display the next players turn : 
+
+```cs 
+
+
+  // if the game aint finished tells wich player turn it is 
+                                else {
+                                    binding.txtTurn.setText("Player " + currentPlayer +
+                                            " - Place number " + currentNumber);
+                                }
+                            }
+                        });
+```
+
+
+
+
+
+
+
+
+# .b 
+
+then in the end we put everything in the array and pleace the array inside  : 
+
+```cs
+
+   /// הוספנו את הכפתור לתוך הלוך בצד של ה- XML
+                rowLayout.addView(btn);
+            // מקדם את המקום בארי של כל הכפתורים 
+                position++;
+            }
+/// סןף הסבב תוסיף את שורה לצד ה-XML
+            gameBoard.addView(rowLayout);
+        }
+```
+
+next time - helper funciton . 
+
+
+# valume 4 - helper functions 
+
+
+
+
