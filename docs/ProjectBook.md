@@ -290,6 +290,183 @@ next time - helper funciton .
 
 # valume 4 - helper functions 
 
+first helper function is : "find blackhole"
+and it goes as follow :
+```cs
+
+  private void findBlackHole() {
+         
+         
+         // goes over the entire arry
+          // of the buttons to find the empty one 
+        for (int i = 0; i < board.length; i++) {
+                
+                
+                // if found : 
+            if (board[i].getText().toString().equals("")) {
+                blackHoleRow = boardRow[i]; // save row 
+                blackHoleCol = boardCol[i]; // save collum 
+                    
+                    // dye it black ( for blackhole )
+                board[i].setBackgroundTintList(
+                        ColorStateList.valueOf(Color.BLACK));
+                    
+                        //and say that you found it -
+                        // do notice that the message about who won overrides it 
+                        // so its more or less useless...            
+                        binding.txtTurn.setText("Black Hole found!");
+
+            }
+
+        }
+    }
+
+```
+second helper is : calculateScores
+
+it very long and still a little bugy - i still need to fix it 
+
+```cs
+ private void calculateScores() {
+  // will save later the sum of the players score to calculate who won 
+  int player1Score = 0;
+        int player2Score = 0;
+
+
+        int player1Color = binding.getRoot().getContext()
+                .getColor(R.color.player1);
+
+        int player2Color = binding.getRoot().getContext()
+                .getColor(R.color.player2);
+
+        for (int j = 0; j < 6; j++) {
+
+            int row = neighborRows[j];
+            int col = neighborCols[j];
+
+            if (row >= 0 && row < 6 &&
+                    col >= 0 && col <= row) {
+
+                for (int i = 0; i < board.length; i++) {
+
+                    if (boardRow[i] == row && boardCol[i] == col) {
+
+                        int number = Integer.parseInt(
+                                board[i].getText().toString()
+                        );
+
+                        if (board[i].getBackgroundTintList() != null) {
+
+                            int buttonColor = board[i].getBackgroundTintList()
+                                    .getDefaultColor();
+
+                            if (buttonColor == player1Color) {
+                                player1Score += number;
+                            } else if (buttonColor == player2Color) {
+                                player2Score += number;
+                            }
+                        }
+
+                    }
+                }
+
+            }
+        }
+
+        if (player1Score < player2Score) {
+            binding.txtTurn.setText("Player 1 wins!");
+        } else if (player2Score < player1Score) {
+            binding.txtTurn.setText("Player 2 wins!");
+        } else {
+            binding.txtTurn.setText("It's a tie!");
+        }
+
+    }
+```
+
+instad of giving every number an "id" to tell if its player one or two 
+i decided to go by matching the colors i alredy gave them !
+```cs
+
+        int player1Color = binding.getRoot().getContext()
+                .getColor(R.color.player1);
+
+        int player2Color = binding.getRoot().getContext()
+                .getColor(R.color.player2);
+
+```
+
+basicly i took the colors and saved them to compèr them later on .
+
+this will go over all the rows and coloms of the buttons ( I made it this way so it will bw easier to find the black hole naighbors )
+
+```cs
+ for (int j = 0; j < 6; j++) {
+
+            int row = neighborRows[j];
+            int col = neighborCols[j];
+            
+            // as long as the button exisit within the bonds of the
+             // naighbors we programed at the begining 
+            if (row >= 0 && row < 6 &&
+                    col >= 0 && col <= row) {
+                    
+                    // chack all of the 21 one buttons to find the nighbor we are looking for 
+                for (int i = 0; i < board.length; i++) {      
+```
+
+then we take the action - after we found the right cordoneits 
+
+```cs
+
+// if we found the naighbor we were looking for
+  if (boardRow[i] == row && boardCol[i] == col) {
+  
+                        // get its number
+                        int number = Integer.parseInt(
+                                board[i].getText().toString()
+                        );
+                        
+                        // make a coutenery cheack to see that its not empty ( the color at least ) 
+                        if (board[i].getBackgroundTintList() != null) {
+                                // get the number for the check later 
+                            int buttonColor = board[i].getBackgroundTintList()
+                                    .getDefaultColor();
+                            // now check by color whos number is on the button and add it to the currect sum 
+                            if (buttonColor == player1Color) {
+                                player1Score += number;
+                            } else if (buttonColor == player2Color) {
+                                player2Score += number;
+                            }
+                        }
+
+                    }
+```
+
+
+Last part is right before the end and its about getting the winner :
+```cs
+        // if player2 sum is greater :
+        if (player1Score < player2Score) {
+        
+        // player 1 wins 
+            binding.txtTurn.setText("Player 1 wins!");
+        } 
+        // else maybe  player 2 wins 
+        else if (player2Score < player1Score) {
+          binding.txtTurn.setText("Player 2 wins!");
+        }
+         
+         // is not the two of them - then its prbobly a tie 
+         else {
+            binding.txtTurn.setText("It's a tie!");
+        }
+
+```
 
 
 
+
+and thats it for the main players activity page ! 
+
+now i am going to do it again for the play against the bot - and then the 3 players game 
