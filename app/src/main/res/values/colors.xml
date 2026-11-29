@@ -6,8 +6,9 @@
     <color name="yellowBG">#FAE76A</color>
     <color name="textcolorP">#9A61FF</color>
     <color name="prettyPink">#F249CB</color>
-    <color name="player1">#F1F473</color>
+    <color name="player1">#94F1F473</color>
         <color name="player2">#B8F880F8</color>
+    <color name="player3">#2196F3</color>
         <color name="black_hole">#000000</color>
 
 </resources>
