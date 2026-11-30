@@ -212,7 +212,7 @@ public class GameForThreeActivity extends AppCompatActivity {
 
         int player3Color = binding.getRoot().getContext()
                 .getColor(R.color.player3);
-
+            // goes over the arrys for the naighbors
         for (int j = 0; j < 6; j++) {
 
             int row = neighborRows[j];
@@ -255,36 +255,49 @@ public class GameForThreeActivity extends AppCompatActivity {
         int minScore = Math.min(player1Score, player2Score);
         minScore = Math.min(minScore, player3score);
 
+
+        // every one is tied for the lowst
         if (player1Score == minScore &&
                 player2Score == minScore &&
                 player3score == minScore) {
 
             binding.txtTurn.setText("It's a three-way tie!");
 
-        } else if (player1Score == minScore &&
+        }
+        // plyer 1 & 2 are tied
+        else if (player1Score == minScore &&
                 player2Score == minScore) {
 
             binding.txtTurn.setText("It's a tie between Player 1 and Player 2!");
 
-        } else if (player1Score == minScore &&
+        }
+        // player 1 & 3 are tied
+        else if (player1Score == minScore &&
                 player3score == minScore) {
 
             binding.txtTurn.setText("It's a tie between Player 1 and Player 3!");
 
-        } else if (player2Score == minScore &&
+        } // player 2 & 3 are tied
+        else if (player2Score == minScore &&
                 player3score == minScore) {
 
             binding.txtTurn.setText("It's a tie between Player 2 and Player 3!");
 
-        } else if (player1Score == minScore) {
+        }
+        // player one won
+        else if (player1Score == minScore) {
 
             binding.txtTurn.setText("Player 1 wins!");
 
-        } else if (player2Score == minScore) {
+        }
+        // player 2 won
+        else if (player2Score == minScore) {
 
             binding.txtTurn.setText("Player 2 wins!");
 
-        } else {
+        }
+        //  player 3  won
+        else {
 
             binding.txtTurn.setText("Player 3 wins!");
 

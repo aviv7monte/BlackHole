@@ -117,7 +117,7 @@ and then we just put it in the arry after giving it a position :
 
 ```
 
-//gehadHSHFE
+
 
 ## valume 3 
 
@@ -470,3 +470,172 @@ Last part is right before the end and its about getting the winner :
 and thats it for the main players activity page ! 
 
 now i am going to do it again for the play against the bot - and then the 3 players game 
+
+# valume 5 - the 3 player page 
+
+i had some unexpected problems in dconverting the 2 player code in to three .
+
+first thing first - i had to change all of the arreys and loops becuase the board and play turn numbers changed .
+
+soo : 
+```cs
+Button[] board = new Button[28];
+    int[] boardRow = new int[28];
+    int[] boardCol = new int[28];
+```
+insted of 21 buttons we have 9 for each player plus a black hole (9x3 + 1=) so 28 buttons organized in a 7 layers triangle
+.
+
+the loops change as well from 6 to 7 rows : 
+```cs 
+for (int row = 1; row <= 7; row++) {
+
+```
+next big change is that i changed it so on the third players turn it would dye the button a 
+differnt color . 
+
+```cs
+
+
+                        // colors the button acurrding to the player
+                        if (currentPlayer == 1) {
+                            btn.setBackgroundTintList(ColorStateList.valueOf(  binding.getRoot().getContext().getColor(R.color.player1)));
+                        } else if (currentPlayer == 2) {
+                            btn.setBackgroundTintList(ColorStateList.valueOf( binding.getRoot().getContext().getColor(R.color.player2)));
+                        }
+                        else if (currentPlayer == 3 )
+                        { btn.setBackgroundTintList(ColorStateList.valueOf( binding.getRoot().getContext().getColor(R.color.player3)));}
+
+
+```
+that and the algorithem for the change between the first the second and third player : 
+
+```cs
+ // changes players to the next one in turn
+                        if (currentPlayer == 1) {
+                            currentPlayer = 2;
+                        }
+                         else if (currentPlayer == 2) {
+                            currentPlayer = 3;
+                        }
+                        else   {
+                            currentPlayer = 1;
+                            currentNumber++;
+                        }
+```
+
+also the game ends when you reach your 9th turn nand not 10th :
+```cs   
+                            if (currentNumber > 9) {
+                            binding.txtTurn.setText("Game Over!");
+```
+
+
+the helper functions were the hardest to change .
+ 
+it took me a long time to fix them so they'll work .
+### in calculateScores
+
+first i had to adapt everything to the new player :
+
+```cs
+  int player1Score = 0;
+        int player2Score = 0;
+        int player3score = 0;
+
+        int[] neighborRows = {
+                blackHoleRow,
+                blackHoleRow - 1,
+                blackHoleRow - 1,
+                blackHoleRow,
+                blackHoleRow + 1,
+                blackHoleRow + 1
+        };
+
+        int[] neighborCols = {
+                blackHoleCol - 1,
+                blackHoleCol - 1,
+                blackHoleCol,
+                blackHoleCol + 1,
+                blackHoleCol,
+                blackHoleCol + 1
+        };
+
+
+        int player1Color = binding.getRoot().getContext()
+                .getColor(R.color.player1);
+
+        int player2Color = binding.getRoot().getContext()
+                .getColor(R.color.player2);
+
+        int player3Color = binding.getRoot().getContext()
+                .getColor(R.color.player3);
+```
+
+then i had a problam about the arreys to find the naighbors so i had to move them into the function .
+
+
+
+the hardest part eas the winner calculetion after that . 
+it was long and confusing .
+
+there are a lot of possible ending in comperison to the 2 player version - there you will have only 3 possible endings .
+
+here we have a tie between two of the players a tie between them all and a winner posibilities .
+
+first part is getting the lowest sum :
+
+```cs
+ int minScore = Math.min(player1Score, player2Score);
+        minScore = Math.min(minScore, player3score);
+```
+after that we have a lot of chacks and ending messages :
+
+```cs
+ // every one is tied for the lowst 
+        if (player1Score == minScore &&
+                player2Score == minScore &&
+                player3score == minScore) {
+
+            binding.txtTurn.setText("It's a three-way tie!");
+
+        } 
+        // plyer 1 & 2 are tied 
+        else if (player1Score == minScore &&
+                player2Score == minScore) {
+
+            binding.txtTurn.setText("It's a tie between Player 1 and Player 2!");
+
+        }
+        // player 1 & 3 are tied 
+        else if (player1Score == minScore &&
+                player3score == minScore) {
+
+            binding.txtTurn.setText("It's a tie between Player 1 and Player 3!");
+
+        } // player 2 & 3 are tied 
+        else if (player2Score == minScore &&
+                player3score == minScore) {
+
+            binding.txtTurn.setText("It's a tie between Player 2 and Player 3!");
+
+        }
+        // player one won 
+        else if (player1Score == minScore) {
+
+            binding.txtTurn.setText("Player 1 wins!");
+
+        }
+        // player 2 won 
+        else if (player2Score == minScore) {
+
+            binding.txtTurn.setText("Player 2 wins!");
+
+        }
+        //  player 3  won 
+        else {
+
+            binding.txtTurn.setText("Player 3 wins!");
+
+        }
+```
