@@ -32,23 +32,7 @@ public class BotGameActivity extends AppCompatActivity {
     int blackHoleRow = -1;
     int blackHoleCol = -1;
 
-    int[] neighborRows = {
-            blackHoleRow,
-            blackHoleRow - 1,
-            blackHoleRow - 1,
-            blackHoleRow,
-            blackHoleRow + 1,
-            blackHoleRow + 1
-    };
 
-    int[] neighborCols = {
-            blackHoleCol - 1,
-            blackHoleCol - 1,
-            blackHoleCol,
-            blackHoleCol + 1,
-            blackHoleCol,
-            blackHoleCol + 1
-    };
     @NonNull
     ActivityBotGameBinding binding;
 
@@ -192,7 +176,23 @@ public class BotGameActivity extends AppCompatActivity {
         int player1Score = 0;
         int player2Score = 0;
 
+        int[] neighborRows = {
+                blackHoleRow,
+                blackHoleRow - 1,
+                blackHoleRow - 1,
+                blackHoleRow,
+                blackHoleRow + 1,
+                blackHoleRow + 1
+        };
 
+        int[] neighborCols = {
+                blackHoleCol - 1,
+                blackHoleCol - 1,
+                blackHoleCol,
+                blackHoleCol + 1,
+                blackHoleCol,
+                blackHoleCol + 1
+        };
         int player1Color = binding.getRoot().getContext()
                 .getColor(R.color.player1);
 
