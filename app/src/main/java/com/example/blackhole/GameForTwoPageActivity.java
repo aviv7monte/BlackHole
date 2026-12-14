@@ -181,7 +181,7 @@ public class GameForTwoPageActivity extends AppCompatActivity {
         }
     }
 
-
+// made changes with the neighbors arreis
     private void calculateScores() {
 
         int player1Score = 0;
